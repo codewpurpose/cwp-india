@@ -30,6 +30,18 @@ export const workshop = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "endDate",
+      title: "End date & time",
+      type: "datetime",
+      description: "Optional. Without an end time, the event stays current until the end of its start day in India.",
+      validation: (rule) => rule.custom((endDate, context) => {
+        const start = (context.document as { date?: string } | undefined)?.date;
+        return !endDate || !start || Date.parse(endDate) > Date.parse(start)
+          ? true
+          : "End time must be after the start time.";
+      }),
+    }),
+    defineField({
       name: "mode",
       title: "Mode",
       type: "string",

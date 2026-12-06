@@ -34,7 +34,7 @@ export default async function ContactPage({
     <PageShell>
       <PageHero
         eyebrow="Contact us"
-        title="Connect with CodeWithPurpose India"
+        title="Talk to the India team"
         description={
           "Join our Discord or email the team about chapters, workshops, mentoring, or working together."
         }
