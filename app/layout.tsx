@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { INDIA_SITE_URL } from "@/lib/links";
 import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./cartoon-home.css";
 import "./events-look.css";
@@ -80,6 +81,7 @@ export default function RootLayout({
           <ScrollProgress />
           {children}
         </div>
+        <Analytics />
       </body>
     </html>
   );

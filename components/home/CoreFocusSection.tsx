@@ -20,11 +20,11 @@ export function CoreFocusSection() {
         </div>
         <figure className="home-panel home-photo">
           <Glare>
-            <Image src="/workshops/dublin-hackathon.jpg" alt="Students working together at a hackathon in Dublin" width={1800} height={1200} className="aspect-[3/2] w-full object-cover" />
+            <Image src="/workshops/dublin-hackathon.jpg" alt="Students working together at a hackathon" width={1800} height={1200} className="aspect-[3/2] w-full object-cover" />
           </Glare>
           <figcaption className="home-tag">
             <span className="home-mono text-[0.72rem] text-[var(--home-link-green)]">02</span>
-            A Dublin hackathon sponsored by CodeWithPurpose
+            Dublin Hacx, sponsored by CodeWithPurpose
           </figcaption>
         </figure>
       </div>

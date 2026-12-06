@@ -101,13 +101,12 @@ export const FOOTER_RESOURCES = [
 /**
  * Shown under Past events only while the CMS has no past events of its own,
  * so it never sits above a newer event or repeats one editors have added.
- * Only facts already on the site: no date or venue is known yet.
  */
 export const PAST_EVENT_FALLBACK = {
   title: "Dublin Hacx",
-  city: "Dublin",
+  city: "San Ramon, California",
   kind: "Hackathon",
-  description: "A Dublin hackathon sponsored by CodeWithPurpose.",
+  description: "CodeWithPurpose sponsored this hackathon in San Ramon, California.",
   image: "/workshops/dublin-hackathon.jpg",
-  imageAlt: "Students working together at a hackathon in Dublin",
+  imageAlt: "Students working together at a hackathon",
 };

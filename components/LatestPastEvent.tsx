@@ -18,7 +18,7 @@ export function LatestPastEvent() {
         />
       </Glare>
       <div className="flex flex-col justify-center p-6 md:p-10">
-        <p className="home-label">Latest event</p>
+        <p className="home-label">Featured past event</p>
         <h3 className="home-title mt-4 text-[clamp(2.4rem,5vw,4.5rem)]">
           Dublin <em>Hacx</em>
         </h3>
