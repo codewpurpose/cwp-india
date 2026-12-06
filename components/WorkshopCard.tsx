@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Workshop } from "@/lib/sanity/types";
 import { LINKS } from "@/lib/links";
 import { urlFor } from "@/lib/sanity/client";
+import { Spot } from "@/components/Fx";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -42,7 +43,8 @@ export function WorkshopCard({
   }
 
   return (
-    <article className="home-panel home-photo flex flex-col">
+    <Spot className="home-panel home-photo flex flex-col">
+    <article className="flex flex-1 flex-col">
       {posterUrl && (
         <div className="relative aspect-[16/9] w-full overflow-hidden">
           <Image
@@ -99,5 +101,6 @@ export function WorkshopCard({
         )}
       </div>
     </article>
+    </Spot>
   );
 }

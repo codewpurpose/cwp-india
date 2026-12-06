@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { inquiryHref } from "@/lib/inquiries";
 import { SectionTitle } from "@/components/SectionTitle";
+import { Glare, Magnetic } from "@/components/Fx";
 
 export function CoreFocusSection() {
   return (
@@ -15,12 +16,12 @@ export function CoreFocusSection() {
             to host one at your school or college, tell us where you are and what
             your students want to learn.
           </p>
-          <a href={inquiryHref("host")} className="home-btn home-btn-fill mt-7 inline-flex">Host a workshop</a>
+          <Magnetic className="mt-7 inline-block"><a href={inquiryHref("host")} className="home-btn home-btn-fill inline-flex">Host a workshop</a></Magnetic>
         </div>
         <figure className="home-panel home-photo">
-          <div className="overflow-hidden">
+          <Glare>
             <Image src="/workshops/dublin-hackathon.jpg" alt="Students working together at a hackathon in Dublin" width={1800} height={1200} className="aspect-[3/2] w-full object-cover" />
-          </div>
+          </Glare>
           <figcaption className="home-tag">
             <span className="home-mono text-[0.72rem] text-[var(--home-link-green)]">02</span>
             A Dublin hackathon sponsored by CodeWithPurpose

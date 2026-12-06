@@ -6,6 +6,7 @@ import {
   FOOTER_INVOLVED,
   FOOTER_RESOURCES,
 } from "@/lib/data";
+import { Marquee } from "@/components/Fx";
 
 const SOCIAL_LINKS = [
   { href: LINKS.instagram, label: "Follow us on Instagram", Icon: InstagramIcon },
@@ -25,6 +26,9 @@ const LINK = "text-[#fcf4e8]/85 transition-colors hover:text-[var(--home-leaf)]"
 export function SiteFooter() {
   return (
     <footer id="contact" className="home-dark scroll-mt-24 overflow-hidden">
+      <div className="home-rule-b py-5 text-[var(--home-leaf)]">
+        <Marquee rows={["Free coding education ✦ Led by students ✦ "]} className="home-title px-3 text-[clamp(2.2rem,5vw,4rem)]" />
+      </div>
       <div className="home-wrap grid gap-12 py-14 md:py-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Link href={LINKS.index} aria-label="CodeWithPurpose India home" className="inline-block">

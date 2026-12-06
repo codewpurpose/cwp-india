@@ -1,6 +1,7 @@
 import { inquiryHref } from "@/lib/inquiries";
 import { LINKS } from "@/lib/links";
 import { AccentLast } from "@/components/Title";
+import { DecodeLabel, Magnetic } from "@/components/Fx";
 
 export function FinalCtaSection({
   label,
@@ -19,7 +20,7 @@ export function FinalCtaSection({
   return (
     <section id="join" className="scroll-mt-24 pt-4 pb-16 md:pb-28">
       <div className="home-wrap text-center">
-        {label && <p className="home-label home-label-center">{label}</p>}
+        {label && <p className="home-label home-label-center"><DecodeLabel text={label} /></p>}
         <h2 className="home-title mx-auto mt-5 max-w-5xl text-[clamp(2.4rem,7vw,5.5rem)]">
           <AccentLast text={heading} />
         </h2>
@@ -27,9 +28,11 @@ export function FinalCtaSection({
           {description ?? (hasCustomCopy ? "Browse our free coding courses." : "Tell us where you meet and what your students would like to learn.")}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <a href={hasCustomCopy ? LINKS.courses : inquiryHref("host")} className="home-btn home-btn-fill">
-            {hasCustomCopy ? "Explore courses" : "Ask about hosting"}
-          </a>
+          <Magnetic>
+            <a href={hasCustomCopy ? LINKS.courses : inquiryHref("host")} className="home-btn home-btn-fill">
+              {hasCustomCopy ? "Explore courses" : "Ask about hosting"}
+            </a>
+          </Magnetic>
           <a href={LINKS.donate} className="home-btn home-btn-outline">
             Donate
           </a>

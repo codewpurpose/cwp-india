@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AccentLast, RiseLines } from "@/components/Title";
+import { DecodeLabel } from "@/components/Fx";
 
 /**
  * Top of every inner page: a numbered mono label, a huge centred uppercase
@@ -20,7 +21,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden pt-12 pb-12 md:pt-20 md:pb-16">
       <div className="home-wrap flex flex-col items-center text-center">
-        <p className="home-label home-label-center">{label}</p>
+        <p className="home-label home-label-center"><DecodeLabel text={label} /></p>
         <h1 className="home-title mt-5 max-w-5xl text-[clamp(2.2rem,8vw,6.5rem)]">
           <RiseLines lines={[<AccentLast key="t" text={title} />]} />
         </h1>

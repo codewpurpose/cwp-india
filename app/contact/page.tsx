@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL, LINKS } from "@/lib/links";
 import { inquiryEmail, type InquiryIntent } from "@/lib/inquiries";
 import { getChapters } from "@/lib/sanity/queries";
+import { DecodeLabel, Spot } from "@/components/Fx";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -45,7 +46,7 @@ export default async function ContactPage({
       <section className="home-wrap pb-16 pt-4 md:pb-28 md:pt-6">
         <div className={hasContactForm ? "grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14" : "mx-auto max-w-3xl"}>
           <div>
-            <p className="home-label">01 / Email</p>
+            <p className="home-label"><DecodeLabel text="01 / Email" /></p>
             <h2 className="home-heading mt-3 text-[clamp(2rem,3.6vw,3rem)]">
               Email the India <em>team</em>
             </h2>
@@ -75,10 +76,10 @@ export default async function ContactPage({
           </div>
 
           {hasContactForm && (
-            <div className="home-panel p-6 md:p-10">
-              <p className="home-label mb-6">02 / Message</p>
+            <Spot className="home-panel p-6 md:p-10">
+              <p className="home-label mb-6"><DecodeLabel text="02 / Message" /></p>
               <ContactForm intent={intent} chapter={chapter} />
-            </div>
+            </Spot>
           )}
         </div>
       </section>
