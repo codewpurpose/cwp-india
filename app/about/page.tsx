@@ -8,6 +8,23 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { getFaqs } from "@/lib/sanity/queries";
 import { LINKS } from "@/lib/links";
 import { ABOUT_TIMELINE, LEADERSHIP } from "@/lib/data";
+import { ABOUT_TILES } from "@/lib/hero-tiles";
+import { STILLS } from "@/lib/photos";
+import { StillsStrip } from "@/components/StillsStrip";
+import { CountUp } from "@/components/bits/CountUp";
+
+/** Shows a title with its first number counting up, e.g. "more than 150 countries". */
+function WithCount({ text }: { text: string }) {
+  const match = text.match(/\d+/);
+  if (!match || match.index === undefined) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, match.index)}
+      <CountUp to={Number(match[0])} />
+      {text.slice(match.index + match[0].length)}
+    </>
+  );
+}
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -29,6 +46,7 @@ export default async function AboutPage() {
     <PageShell>
       <PageHero
         label="People & history"
+        tiles={ABOUT_TILES}
         title="About CodeWithPurpose India"
         description="Meet the students behind the India chapter and see how it got started."
       >
@@ -39,6 +57,8 @@ export default async function AboutPage() {
           Visit CodeWithPurpose
         </a>
       </PageHero>
+
+      <StillsStrip photos={STILLS} label="From Dublin Hacx" note="A hackathon sponsored by CodeWithPurpose" />
 
       {/* Team — first thing after the hero, mirroring the global about page. */}
       <PageSection id="team" className="pt-4 md:pt-6">
@@ -108,14 +128,14 @@ export default async function AboutPage() {
               {ABOUT_TIMELINE.map((t, i) => (
                 <li
                   key={t.title}
-                  className="home-rule grid gap-2 py-8 md:grid-cols-[14rem_1fr] md:gap-8 md:py-10"
+                  className="home-rule grid gap-2 py-8 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-8 md:py-10"
                 >
-                  <p className="home-label md:pt-2.5">
+                  <p className="home-label">
                     {String(i + 1).padStart(2, "0")} / {t.when}
                   </p>
                   <div>
                     <h3 className="home-heading text-[clamp(1.4rem,2.4vw,1.9rem)]">
-                      {t.title}
+                      <WithCount text={t.title} />
                     </h3>
                     <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
                       {t.description}

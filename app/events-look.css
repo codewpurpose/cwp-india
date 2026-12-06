@@ -293,6 +293,8 @@ button:hover > .home-round {
 .cartoon-home .home-dark .home-row-link:hover .home-row-text { color: var(--home-leaf); }
 .cartoon-home .home-dark a:focus-visible,
 .cartoon-home .home-dark button:focus-visible { outline-color: var(--home-leaf); }
+.cartoon-home .home-dark .home-arrow-link { color: var(--home-leaf); }
+.cartoon-home .home-dark .home-arrow-link:hover { color: #fcf4e8; }
 
 /* --- header and menu ------------------------------------------------- */
 .cartoon-home header.home-header {

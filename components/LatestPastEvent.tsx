@@ -1,24 +1,19 @@
-import Image from "next/image";
 import { PAST_EVENT_FALLBACK } from "@/lib/data";
-import { Glare } from "@/components/Fx";
+import { Shine, Tilt } from "@/components/Fx";
 
 /** The fallback past event as a wide feature row: photo on one side, details on the other. */
 export function LatestPastEvent() {
   const event = PAST_EVENT_FALLBACK;
   return (
     <article className="home-panel home-photo grid md:grid-cols-[1.2fr_1fr]">
-      <Glare>
-        <Image
-          src={event.image}
-          alt={event.imageAlt}
-          width={1800}
-          height={1200}
-          sizes="(max-width: 768px) 100vw, 55vw"
-          className="aspect-[3/2] h-full w-full object-cover"
+      <div className="aspect-[3/2] p-3 md:aspect-auto md:min-h-[24rem]">
+        <Tilt
+          photo={{ src: event.image, alt: event.imageAlt, width: 1800, height: 1200 }}
+          src={`/_next/image?url=${encodeURIComponent(event.image)}&w=1080&q=75`}
         />
-      </Glare>
+      </div>
       <div className="flex flex-col justify-center p-6 md:p-10">
-        <p className="home-label">Featured past event</p>
+        <p className="home-label"><Shine>Featured past event</Shine></p>
         <h3 className="home-title mt-4 text-[clamp(2.4rem,5vw,4.5rem)]">
           Dublin <em>Hacx</em>
         </h3>

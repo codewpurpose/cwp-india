@@ -9,6 +9,11 @@ import { getSiteContent, getWorkshopSchedule } from "@/lib/sanity/queries";
 import { inquiryHref } from "@/lib/inquiries";
 import { LINKS } from "@/lib/links";
 import { showsPastFallback } from "@/lib/workshop-schedule";
+import { WORKSHOPS_TILES } from "@/lib/hero-tiles";
+import { DUBLIN_PHOTOS as P } from "@/lib/photos";
+import { PhotoMosaic } from "@/components/PhotoMosaic";
+
+const DUBLIN_GALLERY = [P.teamLaptops, P.friends, P.mentorHelp, P.presenting, P.opening, P.venue, P.audience, P.thumbsUp, P.whiteboard, P.demo, P.buildTable, P.codingRoom];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/workshops" },
@@ -28,6 +33,7 @@ export default async function WorkshopsPage() {
     <PageShell>
       <PageHero
         label={content?.workshopsEyebrow ?? "Workshops & events"}
+        tiles={WORKSHOPS_TILES}
         title={content?.workshopsTitle ?? "Coding workshops in India"}
         description={
           content?.workshopsDescription ??
@@ -79,6 +85,8 @@ export default async function WorkshopsPage() {
         {showsPastFallback(past) ? (
           <div className="mt-8">
             <LatestPastEvent />
+            <h3 className="home-label mt-14 mb-6">Dublin Hacx in photos</h3>
+            <PhotoMosaic photos={DUBLIN_GALLERY} />
           </div>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

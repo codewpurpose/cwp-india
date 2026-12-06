@@ -6,6 +6,8 @@ import { CONTACT_EMAIL, LINKS } from "@/lib/links";
 import { inquiryEmail, type InquiryIntent } from "@/lib/inquiries";
 import { getChapters } from "@/lib/sanity/queries";
 import { DecodeLabel, Spot } from "@/components/Fx";
+import { CONTACT_TILES } from "@/lib/hero-tiles";
+import { DotGrid } from "@/components/bits/DotGrid";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -35,6 +37,8 @@ export default async function ContactPage({
     <PageShell>
       <PageHero
         label="Contact us"
+        tiles={CONTACT_TILES}
+        backdrop={<DotGrid className="h-full w-full" />}
         title="Talk to the India team"
         description={
           "Ask us about chapters, workshops, mentoring, or working together."

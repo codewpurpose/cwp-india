@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { AnimatedContent } from "@/components/bits/AnimatedContent";
 
 type FaqItem = { q: string; a: string };
 
@@ -61,8 +62,10 @@ function Item({ item }: { item: FaqItem }) {
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
     <div className="home-rule-b flex flex-col">
-      {items.map((item) => (
-        <Item key={item.q} item={item} />
+      {items.map((item, index) => (
+        <AnimatedContent key={item.q} delay={index * 60} distance={16}>
+          <Item item={item} />
+        </AnimatedContent>
       ))}
     </div>
   );

@@ -13,7 +13,7 @@ export const LINKS = {
   home: CWP,
 
   about: "/about",
-  chapters: "/#chapters",
+  chapters: "/chapters",
   contact: "/contact",
   faq: "/about#faq",
   workshops: "/workshops",

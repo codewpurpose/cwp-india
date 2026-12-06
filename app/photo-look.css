@@ -1,0 +1,101 @@
+/* Photo pieces from the CWP Events site: floating title tiles, the sliding
+ * stills strip, the big facts row and the host collage. Loaded after
+ * events-look.css. */
+
+/* --- floating tiles around page titles --------------------------------- */
+.home-tile {
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--home-white);
+  box-shadow: 0 22px 40px -18px rgb(30 60 44 / 0.45), 0 2px 6px rgb(30 60 44 / 0.12);
+  transform: rotate(var(--tilt, 0deg));
+  animation: home-tile-in 1s var(--home-ease-out) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.09s);
+}
+@keyframes home-tile-in {
+  from { opacity: 0; transform: translateY(28px) rotate(var(--tilt, 0deg)) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1); }
+}
+
+/* --- stills strip ------------------------------------------------------ */
+.home-stills {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.home-stills-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: home-stills 70s linear infinite;
+}
+.home-stills:hover .home-stills-track { animation-play-state: paused; }
+@keyframes home-stills {
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+.home-still {
+  height: 11rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--home-sand);
+}
+.home-still img {
+  filter: saturate(0.9);
+  transition: filter 0.3s, transform 0.6s var(--home-ease-out);
+}
+.home-still:hover img {
+  filter: saturate(1.05);
+  transform: scale(1.04);
+}
+@media (min-width: 768px) {
+  .home-still { height: 15rem; }
+  .home-stills-track { gap: 1rem; }
+  @keyframes home-stills {
+    to { transform: translateX(calc(-50% - 0.5rem)); }
+  }
+}
+
+/* --- big facts row: three huge words with a line under each ----------- */
+.home-facts {
+  display: grid;
+  gap: 2rem;
+}
+.home-fact-big {
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .home-facts { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .home-fact-big + .home-fact-big { border-left: 1px dashed rgb(21 18 12 / 0.2); }
+}
+
+/* --- host collage: overlapping photos at different depths -------------- */
+.home-collage {
+  position: relative;
+  min-height: 22rem;
+}
+@media (min-width: 768px) {
+  .home-collage { min-height: 34rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tile { animation: none; }
+  .home-stills { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .home-stills-track { animation: none; }
+  .home-still:hover img { transform: none; }
+}
+
+/* ScrollReveal words: dimmed only once the head script has run, and never with reduced motion. */
+html[data-intro] .sr-word { opacity: var(--sr, 1); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .sr-word { opacity: 1; }
+}
+
+/* A decorative layer behind a page hero (the Contact dot field), faded out at the edges. */
+.home-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 30%, transparent 80%);
+}
