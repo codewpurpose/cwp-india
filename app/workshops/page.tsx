@@ -8,6 +8,7 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { getSiteContent, getWorkshopSchedule } from "@/lib/sanity/queries";
 import { inquiryHref } from "@/lib/inquiries";
 import { LINKS } from "@/lib/links";
+import { showsPastFallback } from "@/lib/workshop-schedule";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/workshops" },
@@ -75,11 +76,12 @@ export default async function WorkshopsPage() {
             Past <em>events</em>
           </SectionTitle>
         </Reveal>
-        <div className="mt-8">
-          <LatestPastEvent />
-        </div>
-        {past.length > 0 && (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {showsPastFallback(past) ? (
+          <div className="mt-8">
+            <LatestPastEvent />
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((workshop) => (
               <WorkshopCard key={workshop._id} workshop={workshop} />
             ))}

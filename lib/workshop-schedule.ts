@@ -24,3 +24,8 @@ export function splitWorkshops(workshops: Workshop[], now: number) {
       .map(({ workshop }) => workshop),
   };
 }
+
+/** The hardcoded fallback event shows only while the CMS lists no past events. */
+export function showsPastFallback(past: Workshop[]) {
+  return past.length === 0;
+}

@@ -99,10 +99,11 @@ export const FOOTER_RESOURCES = [
 ];
 
 /**
- * The most recent past event, shown first under Past events whatever the CMS
- * holds. Only facts already on the site: no date or venue is known yet.
+ * Shown under Past events only while the CMS has no past events of its own,
+ * so it never sits above a newer event or repeats one editors have added.
+ * Only facts already on the site: no date or venue is known yet.
  */
-export const LATEST_PAST_EVENT = {
+export const PAST_EVENT_FALLBACK = {
   title: "Dublin Hacx",
   city: "Dublin",
   kind: "Hackathon",

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { LATEST_PAST_EVENT } from "@/lib/data";
+import { PAST_EVENT_FALLBACK } from "@/lib/data";
 import { Glare } from "@/components/Fx";
 
-/** The latest past event as a wide feature row: photo on one side, details on the other. */
+/** The fallback past event as a wide feature row: photo on one side, details on the other. */
 export function LatestPastEvent() {
-  const event = LATEST_PAST_EVENT;
+  const event = PAST_EVENT_FALLBACK;
   return (
     <article className="home-panel home-photo grid md:grid-cols-[1.2fr_1fr]">
       <Glare>
