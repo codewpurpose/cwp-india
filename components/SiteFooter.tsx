@@ -44,7 +44,7 @@ export function SiteFooter() {
   return (
     <footer id="contact" className="scroll-mt-24 pb-6">
       <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
-        <div className="rounded-xl bg-white p-5 shadow-[0_0_7.5rem_rgba(0,0,0,0.07)] md:p-6">
+        <div className="border-t border-[var(--home-hairline)] px-0 py-8 md:py-10">
           <div className="grid items-start gap-y-10 lg:[grid-template-columns:repeat(20,minmax(0,1fr))]">
             <div className="self-start lg:col-span-8">
               <Link
@@ -95,10 +95,7 @@ export function SiteFooter() {
           <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
             <div className="text-xs opacity-70">
               <span>© 2026 CodeWithPurpose India</span>
-              <p className="mt-1">
-                Made by students, for students · Free education for every
-                student, everywhere.
-              </p>
+              <p className="mt-1">Free coding education, led by students.</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
               <div className="flex items-center gap-2">
@@ -118,9 +115,6 @@ export function SiteFooter() {
                   <GitHubIcon className="h-[18px] w-[18px]" />
                 </SocialLink>
               </div>
-              <span className="text-xs opacity-70">
-                Student-led free education for everyone
-              </span>
             </div>
           </div>
         </div>

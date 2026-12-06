@@ -16,11 +16,8 @@ export default async function Home() {
 
   return (
     <>
-      <a id="main-content" className="sr-only">
-        Main content
-      </a>
       <SiteHeader />
-      <main className="home-flow">
+      <main id="main-content" tabIndex={-1} className="home-flow">
         <HeroSection />
         <CoreFocusSection />
         <ChaptersSection
@@ -28,8 +25,8 @@ export default async function Home() {
           title={content?.chaptersTitle}
         />
         <FinalCtaSection
-          title={content?.ctaTitle}
-          description={content?.ctaDescription}
+          title={content?.ctaTitle ?? "Learn at your own pace"}
+          description={content?.ctaDescription ?? "Explore free coding courses from the global CodeWithPurpose team."}
         />
       </main>
       <SiteFooter />

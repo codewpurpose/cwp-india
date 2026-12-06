@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { INDIA_SITE_URL } from "@/lib/links";
-import { Archivo, Fraunces, Fredoka, Spline_Sans_Mono } from "next/font/google";
+import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./cartoon-home.css";
@@ -8,7 +8,7 @@ import "./cartoon-home.css";
 const SITE_NAME = "CodeWithPurpose India";
 const SITE_TITLE = "CodeWithPurpose India — Free Coding Education for Students in India";
 const SITE_DESCRIPTION =
-  "We're a student-run nonprofit teaching real coding skills to students across India. Completely free, forever.";
+  "Free coding workshops and student-led chapters from CodeWithPurpose India.";
 
 const homeSans = Archivo({
   variable: "--font-home-sans",
@@ -26,13 +26,6 @@ const homeMono = Spline_Sans_Mono({
   variable: "--font-home-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
-});
-
-const playfulHeading = Fredoka({
-  variable: "--font-playful-heading",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Education for Every Student in India | CodeWithPurpose India",
     description:
-      "Together in Learning, Stronger in Purpose. Free coding courses for students across India.",
+      "Find free coding workshops or start a student-led chapter in India.",
     siteName: SITE_NAME,
     type: "website",
   },
@@ -61,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Education for Every Student in India | CodeWithPurpose India",
     description:
-      "Together in Learning, Stronger in Purpose. Free coding courses for students across India.",
+      "Find free coding workshops or start a student-led chapter in India.",
   },
   icons: {
     icon: [
@@ -80,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body
-        className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} ${playfulHeading.variable} min-h-full`}
+        className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} min-h-full`}
       >
         <div className="cartoon-home">{children}</div>
         <Analytics />

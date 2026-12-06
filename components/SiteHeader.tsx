@@ -13,9 +13,8 @@ const NAV_LINKS = [
 ];
 
 const GLASS_STYLE = {
-  background:
-    "linear-gradient(rgba(206,206,206,0.3),rgba(206,206,206,0.3)), rgba(255,255,255,0.85)",
-  border: "0.5px solid rgba(206,206,206,0.22)",
+  background: "var(--home-page)",
+  border: "1px solid var(--home-hairline)",
 };
 
 function LogoLink() {

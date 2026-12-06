@@ -31,6 +31,15 @@ export function WorkshopCard({
   const posterUrl = workshop.poster
     ? urlFor(workshop.poster)?.width(800).height(450).url()
     : null;
+  let venueUrl: string | null = null;
+  if (workshop.venue) {
+    try {
+      const url = new URL(workshop.venue);
+      if (url.protocol === "https:" || url.protocol === "http:") venueUrl = url.href;
+    } catch {
+      // A venue can also be a school or other place name.
+    }
+  }
 
   return (
     <article className="home-card flex flex-col overflow-hidden rounded-2xl">
@@ -62,7 +71,7 @@ export function WorkshopCard({
         </time>
         {workshop.venue && (
           <p className="mt-1 text-xs text-[var(--home-ink-quiet)]">
-            {workshop.venue}
+            {venueUrl ? <a href={venueUrl} className="underline underline-offset-2">{workshop.venue}</a> : workshop.venue}
           </p>
         )}
         <p className="mt-3 flex-1 text-sm leading-[1.6] text-[var(--home-ink-soft)]">

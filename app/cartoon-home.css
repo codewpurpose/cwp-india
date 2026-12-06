@@ -1,5 +1,4 @@
-/* Keep the original CWP page structure, while warming the colours and giving
-   display text a softly rounded character. Body copy keeps the site font. */
+/* A quiet palette keeps workshop photographs and practical information in focus. */
 .cartoon-home {
   --home-page: #fcf4e8;
   --home-white: #fffbf5;
@@ -43,12 +42,12 @@
 .cartoon-home h2,
 .cartoon-home .home-display,
 .cartoon-home .home-serif {
-  font-family: var(--font-playful-heading), var(--font-home-serif), sans-serif;
+  font-family: var(--font-home-serif), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
 .cartoon-home header { background: var(--home-page); }
-.cartoon-home .home-btn { border-radius: 999px; box-shadow: none; }
+.cartoon-home .home-btn { border-radius: 0.5rem; box-shadow: none; }
 .cartoon-home .home-btn-fill {
   background: var(--home-moss);
   border-color: var(--home-moss);
