@@ -12,9 +12,8 @@ export function CoreFocusSection() {
             Bring a workshop to your <em>community</em>
           </SectionTitle>
           <p className="mt-5 max-w-lg leading-relaxed text-[var(--home-ink-soft)]">
-            Our workshops are led by students and welcome beginners. If you would like
-            to host one at your school or college, tell us where you are and what
-            your students want to learn.
+            Tell us where your school or college is and what your students want to learn.
+            We’ll use that to talk through what kind of workshop would fit.
           </p>
           <Magnetic className="mt-7 inline-block"><a href={inquiryHref("host")} className="home-btn home-btn-fill inline-flex">Host a workshop</a></Magnetic>
         </div>

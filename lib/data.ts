@@ -51,7 +51,7 @@ export const ABOUT_TIMELINE = [
     when: "The beginning",
     title: "Three students in California",
     description:
-      "Shreyan, Bruhatt, and Samanyu started CodeWithPurpose to teach coding for free.",
+      "CodeWithPurpose began as a student project to teach coding for free.",
   },
   {
     when: "Going global",
@@ -106,7 +106,7 @@ export const PAST_EVENT_FALLBACK = {
   title: "Dublin Hacx",
   city: "San Ramon, California",
   kind: "Hackathon",
-  description: "CodeWithPurpose sponsored this hackathon in San Ramon, California.",
+  description: "CodeWithPurpose sponsored this hackathon.",
   image: "/workshops/dublin-hackathon.jpg",
   imageAlt: "Students working together at a hackathon",
 };

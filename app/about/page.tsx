@@ -28,9 +28,9 @@ export default async function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        label="About us"
+        label="People & history"
         title="About CodeWithPurpose India"
-        description="We’re the India chapter of CodeWithPurpose, a student-run nonprofit that offers free coding education. We run workshops and help students organise chapters at their schools and colleges."
+        description="Meet the students behind the India chapter and see how it got started."
       >
         <a href={LINKS.chapters} className="home-btn home-btn-fill">
           Join or start a chapter
@@ -43,12 +43,9 @@ export default async function AboutPage() {
       {/* Team — first thing after the hero, mirroring the global about page. */}
       <PageSection id="team" className="pt-4 md:pt-6">
         <Reveal>
-          <SectionTitle label="01 / Team" className="mb-4 max-w-2xl">
+          <SectionTitle label="01 / Team" className="mb-10 max-w-2xl md:mb-12">
             The CWP India <em>team</em>
           </SectionTitle>
-          <p className="mb-10 max-w-2xl text-lg text-[var(--home-ink-soft)] md:mb-12">
-            Our India chapter is led by Manit Mishra, with support from CodeWithPurpose’s co-founders.
-          </p>
         </Reveal>
         {LEADERSHIP.map((person) => (
           <Reveal key={person.name} delay={80}>
@@ -89,7 +86,7 @@ export default async function AboutPage() {
           <div className="max-w-2xl">
             <h3 className="home-heading text-2xl">CodeWithPurpose co-founders</h3>
             <p className="mt-2 text-[var(--home-ink-soft)]">
-              Samanyu Goyal, Shreyan Mitra, and Bruhatt Rao are part of the CWP India team.
+              CodeWithPurpose was founded by Samanyu Goyal, Shreyan Mitra, and Bruhatt Rao.
             </p>
           </div>
           <a href={LINKS.aboutGlobal} className="home-arrow-link">
@@ -127,14 +124,6 @@ export default async function AboutPage() {
                 </li>
               ))}
             </ol>
-          </Reveal>
-          <Reveal delay={160}>
-            <a
-              href={LINKS.aboutGlobal}
-              className="mt-10 inline-block font-semibold text-[var(--home-leaf)] underline underline-offset-4 hover:text-[#fcf4e8]"
-            >
-              Meet the full global team on codewithpurpose.org
-            </a>
           </Reveal>
         </div>
       </section>
