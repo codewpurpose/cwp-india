@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { INDIA_SITE_URL } from "@/lib/links";
 import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./cartoon-home.css";
 
@@ -75,6 +76,7 @@ export default function RootLayout({
         className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} min-h-full`}
       >
         <div className="cartoon-home">{children}</div>
+        <Analytics />
       </body>
     </html>
   );
