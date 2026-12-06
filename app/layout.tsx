@@ -4,6 +4,8 @@ import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./cartoon-home.css";
+import "./events-look.css";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const SITE_NAME = "CodeWithPurpose India";
 const SITE_TITLE = "CodeWithPurpose India — Free Coding Education for Students in India";
@@ -75,7 +77,10 @@ export default function RootLayout({
       <body
         className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} min-h-full`}
       >
-        <div className="cartoon-home">{children}</div>
+        <div className="cartoon-home">
+          <ScrollProgress />
+          {children}
+        </div>
         <Analytics />
       </body>
     </html>

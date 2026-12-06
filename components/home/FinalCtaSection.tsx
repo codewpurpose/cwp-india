@@ -1,28 +1,38 @@
 import { inquiryHref } from "@/lib/inquiries";
 import { LINKS } from "@/lib/links";
+import { AccentLast } from "@/components/Title";
+import { DecodeLabel, Magnetic } from "@/components/Fx";
 
 export function FinalCtaSection({
+  label,
   title,
   description,
 }: {
+  /** Numbered mono label, e.g. "04 / Learn". */
+  label?: string;
   title?: string;
   description?: string;
 }) {
   const hasCustomCopy = Boolean(title || description);
+  const heading =
+    title ?? (hasCustomCopy ? "Learn with CodeWithPurpose" : "Bring a workshop to your school");
 
   return (
-    <section id="join" className="scroll-mt-24 pb-16 md:pb-32">
-      <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10 text-center">
-        <h2 className="home-serif mx-auto max-w-4xl text-[1.75rem] leading-[1.08] text-balance md:text-[2.5rem]">
-          {title ?? (hasCustomCopy ? "Learn with CodeWithPurpose" : "Bring a workshop to your school")}
+    <section id="join" className="scroll-mt-24 pt-4 pb-16 md:pb-28">
+      <div className="home-wrap text-center">
+        {label && <p className="home-label home-label-center"><DecodeLabel text={label} /></p>}
+        <h2 className="home-title mx-auto mt-5 max-w-5xl text-[clamp(2.4rem,7vw,5.5rem)]">
+          <AccentLast text={heading} />
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
+        <p className="home-lede mx-auto mt-6 max-w-xl text-[clamp(1.05rem,1.6vw,1.25rem)]">
           {description ?? (hasCustomCopy ? "Browse our free coding courses." : "Tell us where you meet and what your students would like to learn.")}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <a href={hasCustomCopy ? LINKS.courses : inquiryHref("host")} className="home-btn home-btn-fill">
-            {hasCustomCopy ? "Explore courses" : "Ask about hosting"}
-          </a>
+          <Magnetic>
+            <a href={hasCustomCopy ? LINKS.courses : inquiryHref("host")} className="home-btn home-btn-fill">
+              {hasCustomCopy ? "Explore courses" : "Ask about hosting"}
+            </a>
+          </Magnetic>
           <a href={LINKS.donate} className="home-btn home-btn-outline">
             Donate
           </a>

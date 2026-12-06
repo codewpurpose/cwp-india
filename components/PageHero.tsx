@@ -1,38 +1,41 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/Reveal";
+import { AccentLast, RiseLines } from "@/components/Title";
+import { DecodeLabel } from "@/components/Fx";
 
+/**
+ * Top of every inner page: a numbered mono label, a huge centred uppercase
+ * title whose last word is the green italic accent, then the intro and actions.
+ */
 export function PageHero({
-  eyebrow,
+  label,
   title,
   description,
   children,
 }: {
-  eyebrow?: string;
-  title: ReactNode;
+  /** Small numbered label above the title, e.g. "01 / About". */
+  label: string;
+  title: string;
   description?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b-[0.5px] border-[var(--home-hairline)] bg-[var(--home-page)] pt-12 pb-14 md:pt-20 md:pb-24">
-      <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
-      <div className="relative mx-auto w-full max-w-[85rem] px-5 md:px-10">
-        <Reveal>
-          {eyebrow && (
-            <p className="home-eyebrow mb-5">
-              <span className="home-chip-dot" aria-hidden="true" />
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="home-display max-w-4xl text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-5 max-w-xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
-              {description}
-            </p>
-          )}
-          {children && <div className="mt-8 flex flex-wrap gap-2">{children}</div>}
-        </Reveal>
+    <section className="relative overflow-hidden pt-12 pb-12 md:pt-20 md:pb-16">
+      <div className="home-wrap flex flex-col items-center text-center">
+        <p className="home-label home-label-center"><DecodeLabel text={label} /></p>
+        <h1 className="home-title mt-5 max-w-5xl text-[clamp(2.2rem,8vw,6.5rem)]">
+          <RiseLines lines={[<AccentLast key="t" text={title} />]} />
+        </h1>
+        {description && (
+          <p className="home-lede mt-6 max-w-2xl text-[clamp(1.1rem,1.8vw,1.35rem)]">
+            {description}
+          </p>
+        )}
+        {children && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+            {children}
+          </div>
+        )}
+        <div aria-hidden="true" className="home-cue mt-12 hidden lg:block" />
       </div>
     </section>
   );
@@ -48,8 +51,8 @@ export function PageSection({
   id?: string;
 }) {
   return (
-    <section id={id} className={`py-12 md:py-20 ${className}`}>
-      <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">{children}</div>
+    <section id={id} className={`scroll-mt-24 py-12 md:py-20 ${className}`}>
+      <div className="home-wrap">{children}</div>
     </section>
   );
 }

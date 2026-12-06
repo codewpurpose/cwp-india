@@ -97,3 +97,16 @@ export const FOOTER_RESOURCES = [
   { label: "FAQ", href: "faq" as const },
   { label: "CodeWithPurpose Global", href: "home" as const },
 ];
+
+/**
+ * Shown under Past events only while the CMS has no past events of its own,
+ * so it never sits above a newer event or repeats one editors have added.
+ */
+export const PAST_EVENT_FALLBACK = {
+  title: "Dublin Hacx",
+  city: "San Ramon, California",
+  kind: "Hackathon",
+  description: "CodeWithPurpose sponsored this hackathon in San Ramon, California.",
+  image: "/workshops/dublin-hackathon.jpg",
+  imageAlt: "Students working together at a hackathon",
+};

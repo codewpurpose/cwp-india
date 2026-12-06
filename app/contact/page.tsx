@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL, LINKS } from "@/lib/links";
 import { inquiryEmail, type InquiryIntent } from "@/lib/inquiries";
 import { getChapters } from "@/lib/sanity/queries";
+import { DecodeLabel, Spot } from "@/components/Fx";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -33,7 +34,7 @@ export default async function ContactPage({
   return (
     <PageShell>
       <PageHero
-        eyebrow="Contact us"
+        label="Contact us"
         title="Talk to the India team"
         description={
           "Join our Discord or email the team about chapters, workshops, mentoring, or working together."
@@ -42,39 +43,43 @@ export default async function ContactPage({
 
       {/* pb matches the landing's final-CTA spacing so the form never sits
           flush against the footer. */}
-      <section className="mx-auto w-full max-w-[85rem] px-5 pb-16 pt-12 md:px-10 md:pb-32 md:pt-20">
-        <div className={hasContactForm ? "grid gap-10 lg:grid-cols-[0.9fr_1.1fr]" : "max-w-2xl"}>
-          <div className="space-y-5">
-            <div className="home-card rounded-2xl p-7">
-              <h2 className="home-serif text-xl">Email the India team</h2>
-              <div className="mt-3 space-y-3 text-[var(--home-ink-soft)]">
-                <p>
-                  <a
-                    href={email}
-                    className="text-[var(--home-link-green)] underline underline-offset-2"
-                  >
+      <section className="home-wrap pb-16 pt-4 md:pb-28 md:pt-6">
+        <div className={hasContactForm ? "grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14" : "mx-auto max-w-3xl"}>
+          <div>
+            <p className="home-label"><DecodeLabel text="01 / Email" /></p>
+            <h2 className="home-heading mt-3 text-[clamp(2rem,3.6vw,3rem)]">
+              Email the India <em>team</em>
+            </h2>
+            <ul className="home-rule-b mt-8">
+              <li className="home-rule">
+                <a href={email} className="home-row-link flex items-center justify-between gap-4 py-5">
+                  <span className="home-row-text home-heading min-w-0 text-[clamp(1.15rem,2.2vw,1.6rem)] [overflow-wrap:anywhere]">
                     {CONTACT_EMAIL}
-                  </a>
-                </p>
-                <p>
-                  Join the global community on{" "}
+                  </span>
+                  <span aria-hidden="true" className="home-round">→</span>
+                </a>
+              </li>
+              <li className="home-rule">
+                <p className="flex flex-wrap items-center justify-between gap-4 py-5 text-[var(--home-ink-soft)]">
+                  <span>Join the global community on Discord</span>
                   <a
                     href={LINKS.discord}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[var(--home-link-green)] underline underline-offset-2"
+                    className="home-btn home-btn-outline"
                   >
                     Discord
                   </a>
                 </p>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
           {hasContactForm && (
-            <div className="home-card home-card-accent rounded-2xl p-8 md:p-10">
+            <Spot className="home-panel p-6 md:p-10">
+              <p className="home-label mb-6"><DecodeLabel text="02 / Message" /></p>
               <ContactForm intent={intent} chapter={chapter} />
-            </div>
+            </Spot>
           )}
         </div>
       </section>
