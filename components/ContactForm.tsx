@@ -5,8 +5,7 @@ import { INQUIRIES, type InquiryIntent } from "@/lib/inquiries";
 import { CONTACT_REASONS } from "@/lib/data";
 import { CONTACT_EMAIL, LINKS } from "@/lib/links";
 
-const inputClass =
-  "w-full rounded-lg border border-[var(--home-hairline-strong)] bg-[var(--home-white)] px-3.5 py-2.5 text-sm text-[var(--home-ink)] placeholder:text-[var(--home-ink-quiet)] focus:border-[var(--home-fern)] focus:outline-none focus:ring-2 focus:ring-[var(--home-fern)]/30";
+const inputClass = "home-field";
 
 const labelClass =
   "mb-1.5 block text-sm font-medium text-[var(--home-ink-soft)]";
@@ -57,7 +56,7 @@ export function ContactForm({
   if (status === "sent") {
     return (
       <div role="status" className="flex h-full flex-col items-start justify-center gap-3">
-        <h2 className="home-serif text-xl">Message sent!</h2>
+        <h2 className="home-heading text-3xl">Message <em>sent!</em></h2>
         <p className="text-sm leading-[1.6] text-[var(--home-ink-soft)]">
           Thanks for reaching out — we&apos;ll get back to you soon. In a hurry?
           Email us directly at{" "}

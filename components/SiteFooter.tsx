@@ -7,28 +7,11 @@ import {
   FOOTER_RESOURCES,
 } from "@/lib/data";
 
-function SocialLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full border-[0.5px] border-[var(--home-hairline)] text-[var(--home-ink-soft)] transition-colors hover:border-[var(--home-fern)] hover:bg-[#f3faf3] hover:text-[var(--home-moss)]"
-    >
-      {children}
-    </a>
-  );
-}
+const SOCIAL_LINKS = [
+  { href: LINKS.instagram, label: "Follow us on Instagram", Icon: InstagramIcon },
+  { href: LINKS.x, label: "Follow us on X", Icon: XIcon },
+  { href: LINKS.github, label: "CodeWithPurpose on GitHub", Icon: GitHubIcon },
+];
 
 const FOOTER_COLUMNS = [
   { heading: "Learn", items: FOOTER_LEARN },
@@ -36,87 +19,71 @@ const FOOTER_COLUMNS = [
   { heading: "Resources", items: FOOTER_RESOURCES },
 ];
 
-function footerHref(key: keyof typeof LINKS) {
-  return LINKS[key];
-}
+const LINK = "text-[#fcf4e8]/85 transition-colors hover:text-[var(--home-leaf)]";
 
+/** Night-green closing band: the logo and a line about CWP India, link columns, socials. */
 export function SiteFooter() {
   return (
-    <footer id="contact" className="scroll-mt-24 pb-6">
-      <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
-        <div className="border-t border-[var(--home-hairline)] px-0 py-8 md:py-10">
-          <div className="grid items-start gap-y-10 lg:[grid-template-columns:repeat(20,minmax(0,1fr))]">
-            <div className="self-start lg:col-span-8">
-              <Link
-                href={LINKS.index}
-                className="flex flex-col gap-3"
-                aria-label="CodeWithPurpose India home"
-              >
-                <CwpLogo className="cwp-logo-lg" />
-                <p className="max-w-sm text-sm text-[var(--home-ink-soft)]">
-                  A student-run nonprofit making tech education free and
-                  accessible for every student in India.
-                </p>
-              </Link>
+    <footer id="contact" className="home-dark scroll-mt-24 overflow-hidden">
+      <div className="home-wrap grid gap-12 py-14 md:py-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Link href={LINKS.index} aria-label="CodeWithPurpose India home" className="inline-block">
+            <CwpLogo className="cwp-logo-lg !text-[var(--home-leaf)]" />
+          </Link>
+          <p className="home-heading mt-6 text-[clamp(1.85rem,3vw,2.5rem)]">
+            Free coding education, <em>led by students.</em>
+          </p>
+          <p className="mt-4 max-w-sm text-[0.95rem] text-[var(--home-ink-soft)]">
+            A student-run nonprofit making tech education free and accessible for
+            every student in India.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.heading}>
+              <h3 className="home-label mb-4 !text-[#fcf4e8]/55 before:!hidden">{col.heading}</h3>
+              <ul className="space-y-2 text-[0.95rem]">
+                {col.items.map((item) => {
+                  const href = LINKS[item.href];
+                  const isLocal = href.startsWith("/") && !href.startsWith("//");
+                  return (
+                    <li key={item.label}>
+                      {isLocal ? (
+                        <Link href={href} className={LINK}>
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <a href={href} className={LINK}>
+                          {item.label}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <div className="lg:col-span-12">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:gap-x-8">
-                {FOOTER_COLUMNS.map((col) => (
-                  <div key={col.heading}>
-                    <h3 className="mb-3 text-xs opacity-60">{col.heading}</h3>
-                    <ul className="space-y-2.5 text-xs xl:text-base">
-                      {col.items.map((item) => {
-                        const href = footerHref(item.href);
-                        const isLocal =
-                          href.startsWith("/") && !href.startsWith("//");
-                        return (
-                          <li key={item.label}>
-                            {isLocal ? (
-                              <Link href={href} className="home-footer-link">
-                                {item.label}
-                              </Link>
-                            ) : (
-                              <a
-                                href={href}
-                                className="home-footer-link"
-                              >
-                                {item.label}
-                              </a>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
-            <div className="text-xs opacity-70">
-              <span>© 2026 CodeWithPurpose India</span>
-              <p className="mt-1">Free coding education, led by students.</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
-              <div className="flex items-center gap-2">
-                <SocialLink
-                  href={LINKS.instagram}
-                  label="Follow us on Instagram"
+          ))}
+        </div>
+      </div>
+      <div className="home-wrap">
+        <div className="home-rule flex flex-wrap items-center justify-between gap-4 py-6 text-[0.85rem] text-[#fcf4e8]/55">
+          <p>© 2026 CodeWithPurpose India</p>
+          <ul className="flex items-center gap-2">
+            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fcf4e8]/10 text-[#fcf4e8] transition-colors hover:bg-[var(--home-leaf)] hover:text-[var(--home-night)]"
                 >
-                  <InstagramIcon className="h-[18px] w-[18px]" />
-                </SocialLink>
-                <SocialLink href={LINKS.x} label="Follow us on X">
-                  <XIcon className="h-[18px] w-[18px]" />
-                </SocialLink>
-                <SocialLink
-                  href={LINKS.github}
-                  label="CodeWithPurpose on GitHub"
-                >
-                  <GitHubIcon className="h-[18px] w-[18px]" />
-                </SocialLink>
-              </div>
-            </div>
-          </div>
+                  <Icon className="h-4 w-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

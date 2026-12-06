@@ -8,31 +8,33 @@ function Item({ item }: { item: FaqItem }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   return (
-    <div className="home-card rounded-xl">
+    <div className="home-rule">
       <h3>
         <button
           type="button"
           onClick={() => setOpen((e) => !e)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left sm:gap-4 sm:p-6 md:p-8"
+          className="home-row-link flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left md:py-6"
         >
-          <span className="text-lg leading-[1.2] md:text-xl">{item.q}</span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            stroke="var(--home-ink-quiet)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            aria-hidden="true"
-            className={`shrink-0 transition-transform duration-300 motion-reduce:transition-none ${
-              open ? "rotate-45" : ""
-            }`}
-          >
-            <path d="M7 1v12M1 7h12" />
-          </svg>
+          <span className="home-row-text home-heading text-[1.2rem] md:text-[1.45rem]">{item.q}</span>
+          <span className="home-round" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className={`shrink-0 transition-transform duration-300 motion-reduce:transition-none ${
+                open ? "rotate-45" : ""
+              }`}
+            >
+              <path d="M7 1v12M1 7h12" />
+            </svg>
+          </span>
         </button>
       </h3>
       <div
@@ -44,7 +46,7 @@ function Item({ item }: { item: FaqItem }) {
       >
         <div className="overflow-hidden">
           <p
-            className={`px-5 pb-5 text-sm leading-[1.5] text-[var(--home-ink-soft)] transition-opacity duration-300 motion-reduce:transition-none sm:px-6 sm:pb-6 md:px-8 md:pb-8 md:text-[15px] ${
+            className={`max-w-2xl pb-6 pr-14 text-[15px] leading-[1.6] text-[var(--home-ink-soft)] transition-opacity duration-300 motion-reduce:transition-none md:text-base ${
               open ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -58,7 +60,7 @@ function Item({ item }: { item: FaqItem }) {
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="home-rule-b flex flex-col">
       {items.map((item) => (
         <Item key={item.q} item={item} />
       ))}

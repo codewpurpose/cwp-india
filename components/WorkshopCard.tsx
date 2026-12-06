@@ -42,9 +42,9 @@ export function WorkshopCard({
   }
 
   return (
-    <article className="home-card flex flex-col overflow-hidden rounded-2xl">
+    <article className="home-panel home-photo flex flex-col">
       {posterUrl && (
-        <div className="relative aspect-[16/9] w-full">
+        <div className="relative aspect-[16/9] w-full overflow-hidden">
           <Image
             src={posterUrl}
             alt={workshop.title}
@@ -63,10 +63,10 @@ export function WorkshopCard({
             </span>
           )}
         </div>
-        <h3 className="home-serif mt-4 text-lg leading-snug">
+        <h3 className="home-heading mt-4 text-[1.45rem]">
           {workshop.title}
         </h3>
-        <time dateTime={workshop.date} className="home-mono mt-2 block text-sm text-[var(--home-ink-quiet)]">
+        <time dateTime={workshop.date} className="home-mono mt-3 block text-[0.78rem] uppercase tracking-[0.06em] text-[var(--home-link-green)]">
           {date} · {time} IST
         </time>
         {workshop.venue && (
@@ -82,7 +82,7 @@ export function WorkshopCard({
             {workshop.topics.map((t) => (
               <span
                 key={t}
-                className="rounded-full border-[0.5px] border-[var(--home-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--home-ink-quiet)]"
+                className="rounded-full border border-dashed border-[var(--home-hairline-strong)] px-2.5 py-1 text-[11px] text-[var(--home-ink-quiet)]"
               >
                 {t}
               </span>
@@ -92,7 +92,7 @@ export function WorkshopCard({
         {upcoming && (
           <a
             href={workshop.registrationUrl || LINKS.contact}
-            className="home-btn home-btn-outline mt-5 self-start"
+            className="home-btn home-btn-fill mt-5 self-start"
           >
             {workshop.registrationUrl ? "Register" : "Ask how to attend"}
           </a>

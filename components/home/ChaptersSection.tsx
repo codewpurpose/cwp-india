@@ -2,6 +2,8 @@ import Link from "next/link";
 import { inquiryHref } from "@/lib/inquiries";
 import { LINKS } from "@/lib/links";
 import type { Chapter } from "@/lib/sanity/types";
+import { SectionTitle } from "@/components/SectionTitle";
+import { AccentLast } from "@/components/Title";
 
 export function ChaptersSection({
   chapters,
@@ -11,37 +13,50 @@ export function ChaptersSection({
   title?: string;
 }) {
   return (
-    <section id="chapters" aria-labelledby="chapters-title" className="scroll-mt-28">
-      <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
-        <div className="rounded-2xl bg-[#e7eee7] p-6 md:p-10">
-          <h2 id="chapters-title" className="home-serif text-2xl md:text-3xl">
-            {title ?? "Find or start a local chapter"}
-          </h2>
-          <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
+    <section id="chapters" aria-labelledby="chapters-title" className="home-dark scroll-mt-16 py-16 md:py-24">
+      <div className="home-wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5">
+          <SectionTitle id="chapters-title" label="03 / Chapters">
+            <AccentLast text={title ?? "Find or start a local chapter"} />
+          </SectionTitle>
+          <p className="mt-5 max-w-md text-[var(--home-ink-soft)]">
             Tell us your city or school and whether you want to join or start a chapter.
           </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <a href={LINKS.discord} target="_blank" rel="noreferrer" className="chapter-contact chapter-discord">
-              <span className="chapter-contact-icon" aria-hidden="true"><DiscordIcon /></span>
-              <span><strong>Join Discord</strong></span>
-            </a>
-            <a href={LINKS.email} className="chapter-contact chapter-email">
-              <span className="chapter-contact-icon" aria-hidden="true"><MailIcon /></span>
-              <span><strong>Email the team</strong><span>team@codewithpurpose.org</span></span>
-            </a>
-          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <ul className="home-rule-b">
+            <li className="home-rule">
+              <a href={LINKS.discord} target="_blank" rel="noreferrer" className="home-row-link chapter-row">
+                <span className="chapter-row-icon" aria-hidden="true"><DiscordIcon /></span>
+                <span className="home-row-text home-heading flex-1 text-[clamp(1.4rem,2.4vw,1.9rem)]">Join Discord</span>
+                <span aria-hidden="true" className="home-row-text text-xl">→</span>
+              </a>
+            </li>
+            <li className="home-rule">
+              <a href={LINKS.email} className="home-row-link chapter-row">
+                <span className="chapter-row-icon" aria-hidden="true"><MailIcon /></span>
+                <span className="home-row-text min-w-0 flex-1">
+                  <span className="home-heading block text-[clamp(1.4rem,2.4vw,1.9rem)]">Email the team</span>
+                  <span className="mt-1 block text-sm text-[var(--home-ink-quiet)] [overflow-wrap:anywhere]">team@codewithpurpose.org</span>
+                </span>
+                <span aria-hidden="true" className="home-row-text text-xl">→</span>
+              </a>
+            </li>
+          </ul>
           {chapters.length > 0 && (
-            <div className="mt-8">
-              <h3 className="home-serif text-xl">Chapters accepting members</h3>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12">
+              <h3 className="home-label">Chapters accepting members</h3>
+              <ul className="home-rule-b mt-4">
                 {chapters.map(({ _id, name, location }) => (
-                  <li key={_id} className="rounded-xl border border-[var(--home-hairline)] p-4">
-                    <h4 className="font-semibold">{name}</h4>
-                    <p className="mt-1 text-[var(--home-ink-soft)]">{location}</p>
+                  <li key={_id} className="home-rule flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5">
+                    <div className="min-w-0">
+                      <h4 className="home-heading text-xl">{name}</h4>
+                      <p className="mt-1 text-[var(--home-ink-soft)]">{location}</p>
+                    </div>
                     <Link
                       href={inquiryHref("join", _id)}
                       aria-label={`Ask to join ${name}`}
-                      className="mt-3 inline-block underline underline-offset-2"
+                      className="home-btn home-btn-outline"
                     >
                       Ask to join
                     </Link>

@@ -25,6 +25,7 @@ export default async function Home() {
           title={content?.chaptersTitle}
         />
         <FinalCtaSection
+          label="04 / Learn"
           title={content?.ctaTitle ?? "Learn at your own pace"}
           description={content?.ctaDescription ?? "Explore free coding courses from the global CodeWithPurpose team."}
         />
