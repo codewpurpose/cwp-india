@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { WorkshopCard } from "@/components/WorkshopCard";
+import { LatestPastEvent } from "@/components/LatestPastEvent";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
 import { getSiteContent, getWorkshopSchedule } from "@/lib/sanity/queries";
@@ -68,20 +69,23 @@ export default async function WorkshopsPage() {
         )}
       </PageSection>
 
-      {past.length > 0 && (
-        <PageSection className="pt-0 md:pt-0">
-          <Reveal>
-            <SectionTitle label="02 / Past">
-              Past <em>events</em>
-            </SectionTitle>
-          </Reveal>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <PageSection className="pt-0 md:pt-0">
+        <Reveal>
+          <SectionTitle label="02 / Past">
+            Past <em>events</em>
+          </SectionTitle>
+        </Reveal>
+        <div className="mt-8">
+          <LatestPastEvent />
+        </div>
+        {past.length > 0 && (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((workshop) => (
               <WorkshopCard key={workshop._id} workshop={workshop} />
             ))}
           </div>
-        </PageSection>
-      )}
+        )}
+      </PageSection>
     </PageShell>
   );
 }

@@ -97,3 +97,16 @@ export const FOOTER_RESOURCES = [
   { label: "FAQ", href: "faq" as const },
   { label: "CodeWithPurpose Global", href: "home" as const },
 ];
+
+/**
+ * The most recent past event, shown first under Past events whatever the CMS
+ * holds. Only facts already on the site: no date or venue is known yet.
+ */
+export const LATEST_PAST_EVENT = {
+  title: "Dublin Hacx",
+  city: "Dublin",
+  kind: "Hackathon",
+  description: "A Dublin hackathon sponsored by CodeWithPurpose.",
+  image: "/workshops/dublin-hackathon.jpg",
+  imageAlt: "Students working together at a hackathon in Dublin",
+};
