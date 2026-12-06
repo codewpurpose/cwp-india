@@ -11,12 +11,12 @@ import { ABOUT_TIMELINE, LEADERSHIP } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "CodeWithPurpose India is the India chapter of a student-run nonprofit teaching real coding skills for free — workshops, chapters, and projects across the country.",
+    "Meet the students behind CodeWithPurpose India and learn about our free coding workshops and chapters.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Us | CodeWithPurpose India",
     description:
-      "Students teaching students, at India's scale. Free workshops, school chapters, and real projects — part of CodeWithPurpose's global community in 150+ countries.",
+      "Meet the India chapter of CodeWithPurpose, a student-run nonprofit offering free coding education.",
     type: "website",
   },
 };
@@ -113,9 +113,8 @@ export default async function AboutPage() {
       <PageSection className="pt-0 md:pt-0" id="story">
         <Reveal>
           <div className="mb-8 max-w-2xl md:mb-10">
-            <p className="home-eyebrow mb-4">How we got here</p>
             <h2 className="home-serif text-[1.75rem] leading-[1.08] md:text-[2.5rem]">
-              From one classroom in California to chapters across India.
+              How CodeWithPurpose reached India
             </h2>
           </div>
         </Reveal>
@@ -148,7 +147,6 @@ export default async function AboutPage() {
         <Reveal delay={160}>
           <a href={LINKS.aboutGlobal} className="home-arrow-link mt-8">
             Meet the full global team on codewithpurpose.org
-            <span className="home-arrow">→</span>
           </a>
         </Reveal>
       </PageSection>

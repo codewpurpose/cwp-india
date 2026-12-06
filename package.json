@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "test:schedule": "node scripts/test-workshop-schedule.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:schedule && npm run build"
   },
   "dependencies": {
     "@sanity/image-url": "^1",

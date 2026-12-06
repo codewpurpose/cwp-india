@@ -10,6 +10,7 @@ export type Workshop = {
   slug?: { current: string };
   city: string;
   date: string;
+  endDate?: string;
   mode?: "in-person" | "online";
   venue?: string;
   description: string;

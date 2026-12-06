@@ -9,8 +9,8 @@ export function HeroSection() {
           Free coding workshops across India
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--home-ink-soft)] sm:text-lg">
-          CodeWithPurpose India brings free coding workshops to students across
-          the country. Learn together, build projects, and bring a workshop to your community.
+          Learn alongside other students, or help bring a workshop to your school or college.
+          All our workshops are free.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={LINKS.workshops} className="home-btn home-btn-fill">Find a workshop</a>

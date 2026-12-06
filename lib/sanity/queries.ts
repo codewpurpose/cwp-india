@@ -2,10 +2,11 @@ import { defineQuery } from "next-sanity";
 import { sanityClient } from "./client";
 import type { Chapter, FaqItem, SiteContent, Workshop } from "./types";
 import { FAQS } from "@/lib/data";
+import { splitWorkshops } from "@/lib/workshop-schedule";
 
 const WORKSHOPS_QUERY = defineQuery(`
   *[_type == "workshop"] {
-    _id, title, slug, city, date, mode, venue, description, topics, poster, status, registrationUrl
+    _id, title, slug, city, date, endDate, mode, venue, description, topics, poster, status, registrationUrl
   }
 `);
 
@@ -46,21 +47,7 @@ export async function getWorkshopSchedule(): Promise<{
     return null;
   }
 
-  const now = Date.now();
-  const events = workshops
-    .map((workshop) => ({ workshop, startsAt: Date.parse(workshop.date) }))
-    .filter(({ startsAt }) => Number.isFinite(startsAt))
-    .sort((a, b) => a.startsAt - b.startsAt);
-
-  return {
-    upcoming: events
-      .filter(({ workshop, startsAt }) => workshop.status === "upcoming" && startsAt >= now)
-      .map(({ workshop }) => workshop),
-    past: events
-      .filter(({ startsAt }) => startsAt < now)
-      .reverse()
-      .map(({ workshop }) => workshop),
-  };
+  return splitWorkshops(workshops, Date.now());
 }
 
 /** CMS FAQs when present, otherwise the hardcoded defaults. */
