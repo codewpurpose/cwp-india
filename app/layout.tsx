@@ -5,7 +5,10 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./cartoon-home.css";
 import "./events-look.css";
+import "./photo-look.css";
+import "./intro.css";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { INTRO_HEAD_SCRIPT, IntroLoader } from "@/components/IntroLoader";
 
 const SITE_NAME = "CodeWithPurpose India";
 const SITE_TITLE = "CodeWithPurpose India — Free Coding Education for Students in India";
@@ -73,11 +76,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    // The head script sets data-intro on <html> before React loads, hence the warning opt-out.
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+      </head>
       <body
         className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} min-h-full`}
       >
         <div className="cartoon-home">
+          <IntroLoader />
           <ScrollProgress />
           {children}
         </div>

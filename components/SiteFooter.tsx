@@ -7,6 +7,7 @@ import {
   FOOTER_RESOURCES,
 } from "@/lib/data";
 import { Marquee } from "@/components/Fx";
+import { Dock, DockItem } from "@/components/bits/Dock";
 
 const SOCIAL_LINKS = [
   { href: LINKS.instagram, label: "Follow us on Instagram", Icon: InstagramIcon },
@@ -72,22 +73,22 @@ export function SiteFooter() {
       <div className="home-wrap">
         <div className="home-rule flex flex-wrap items-center justify-between gap-4 py-6 text-[0.85rem] text-[#fcf4e8]/55">
           <p>© 2026 CodeWithPurpose India</p>
-          <ul className="flex items-center gap-2">
+          <Dock>
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-              <li key={label}>
+              <DockItem key={label}>
                 <a
                   href={href}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fcf4e8]/10 text-[#fcf4e8] transition-colors hover:bg-[var(--home-leaf)] hover:text-[var(--home-night)]"
+                  className="flex h-full w-full items-center justify-center rounded-full bg-[#fcf4e8]/10 text-[#fcf4e8] transition-colors hover:bg-[var(--home-leaf)] hover:text-[var(--home-night)]"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-[44%] w-[44%]" />
                 </a>
-              </li>
+              </DockItem>
             ))}
-          </ul>
+          </Dock>
         </div>
       </div>
     </footer>

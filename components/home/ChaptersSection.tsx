@@ -8,20 +8,30 @@ import { AccentLast } from "@/components/Title";
 export function ChaptersSection({
   chapters,
   title,
+  label = "05 / Chapters",
+  description = "Tell us your city or school and whether you want to join or start a chapter.",
+  showPageLink = false,
 }: {
   chapters: Chapter[];
   title?: string;
+  label?: string;
+  description?: string;
+  /** Adds a link to the full Chapters page (for the home page). */
+  showPageLink?: boolean;
 }) {
   return (
     <section id="chapters" aria-labelledby="chapters-title" className="home-dark scroll-mt-16 py-16 md:py-24">
       <div className="home-wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
-          <SectionTitle id="chapters-title" label="03 / Chapters">
+          <SectionTitle id="chapters-title" label={label}>
             <AccentLast text={title ?? "Find or start a local chapter"} />
           </SectionTitle>
-          <p className="mt-5 max-w-md text-[var(--home-ink-soft)]">
-            Tell us your city or school and whether you want to join or start a chapter.
-          </p>
+          <p className="mt-5 max-w-md text-[var(--home-ink-soft)]">{description}</p>
+          {showPageLink && (
+            <Link href={LINKS.chapters} className="home-arrow-link mt-7 inline-flex">
+              See the Chapters page <span className="home-arrow" aria-hidden="true">→</span>
+            </Link>
+          )}
         </div>
         <div className="lg:col-span-7">
           <ul className="home-rule-b">

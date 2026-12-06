@@ -21,11 +21,11 @@ export const FAQS = [
   },
   {
     q: "How do I join a local chapter?",
-    a: "Open Chapters on the homepage to see which chapters are accepting members. If you do not see your city, ask the India team and share where you are based.",
+    a: "Open the Chapters page to see which chapters are accepting members. If you do not see your city, ask the India team and share where you are based.",
   },
   {
     q: "How do I start a CWP India chapter?",
-    a: "Use the Chapters section on our homepage to send the India team a chapter enquiry. Tell us your city, school or college, and what you would like to organise.",
+    a: "Use the Chapters page to send the India team a chapter enquiry. Tell us your city, school or college, and what you would like to organise.",
   },
   {
     q: "How can I volunteer as a mentor or speaker?",

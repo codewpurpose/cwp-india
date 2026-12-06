@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AccentLast, RiseLines } from "@/components/Title";
 import { DecodeLabel } from "@/components/Fx";
+import { PhotoTiles, type Tile } from "@/components/PhotoTiles";
 
 /**
  * Top of every inner page: a numbered mono label, a huge centred uppercase
@@ -11,27 +12,35 @@ export function PageHero({
   title,
   description,
   children,
+  tiles,
+  backdrop,
 }: {
   /** Small numbered label above the title, e.g. "01 / About". */
   label: string;
   title: string;
   description?: string;
   children?: ReactNode;
+  /** Photos floating around the title on very wide screens. */
+  tiles?: Tile[];
+  /** Decorative layer behind everything, e.g. a DotGrid. */
+  backdrop?: ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden pt-12 pb-12 md:pt-20 md:pb-16">
-      <div className="home-wrap flex flex-col items-center text-center">
+      {backdrop && <div aria-hidden="true" className="home-hero-backdrop">{backdrop}</div>}
+      {tiles && <PhotoTiles tiles={tiles} from="xl" />}
+      <div className="home-wrap relative flex flex-col items-center text-center">
         <p className="home-label home-label-center"><DecodeLabel text={label} /></p>
         <h1 className="home-title mt-5 max-w-5xl text-[clamp(2.2rem,8vw,6.5rem)]">
           <RiseLines lines={[<AccentLast key="t" text={title} />]} />
         </h1>
         {description && (
-          <p className="home-lede mt-6 max-w-2xl text-[clamp(1.1rem,1.8vw,1.35rem)]">
+          <p className="home-lede home-intro-up mt-6 max-w-2xl text-[clamp(1.1rem,1.8vw,1.35rem)]" style={{ "--d": 1 } as React.CSSProperties}>
             {description}
           </p>
         )}
         {children && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+          <div className="home-intro-up mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3" style={{ "--d": 2 } as React.CSSProperties}>
             {children}
           </div>
         )}
