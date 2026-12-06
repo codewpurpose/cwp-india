@@ -66,9 +66,9 @@ export function attachTicketGestures({ root, tilt, stub, canTear, onTear }: Opti
     start = null;
     if (!pulling) return;
     pulling = false;
-    justPulled = true;
+    justPulled = e.type === "pointerup";
     root.classList.remove("is-pulling");
-    if (Math.max(0, stacked.matches ? dy : dx) >= TEAR_PX && canTear()) onTear();
+    if (justPulled && Math.max(0, stacked.matches ? dy : dx) >= TEAR_PX && canTear()) onTear();
     else resetPull();
   }
 

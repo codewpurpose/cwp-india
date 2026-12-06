@@ -10,6 +10,8 @@ const MIN_MS = 1200;
 const MAX_MS = 3600;
 /** How long the stub takes to rip away before the flight starts; matches cwp-rip in intro.css. */
 const TEAR_MS = 700;
+/** A short tap to confirm that the stub tore, when the device supports it. */
+const TEAR_HAPTIC_MS = 28;
 /** Pause on landing before the curtain lifts. */
 const LAND_MS = 450;
 /** How long the curtain takes to lift; matches .cwp-loader exit timings in intro.css. */
@@ -105,6 +107,14 @@ export function IntroLoader() {
       boarded = true;
       tear!.disabled = true;
       root!.classList.add("is-torn");
+      // Request the pulse inside the gesture. Browser or device restrictions must never stop boarding.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        try {
+          navigator.vibrate?.(TEAR_HAPTIC_MS);
+        } catch {
+          // Some environments expose the API but block its use.
+        }
+      }
       say("Flying to India");
       timers.push(
         window.setTimeout(() => {
