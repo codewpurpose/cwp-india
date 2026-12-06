@@ -37,7 +37,7 @@ export default async function ContactPage({
         label="Contact us"
         title="Talk to the India team"
         description={
-          "Join our Discord or email the team about chapters, workshops, mentoring, or working together."
+          "Ask us about chapters, workshops, mentoring, or working together."
         }
       />
 

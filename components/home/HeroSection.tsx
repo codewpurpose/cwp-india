@@ -15,8 +15,7 @@ export function HeroSection() {
           <RiseLines lines={HEADLINE_LINES} />
         </h1>
         <p className="home-lede mt-7 max-w-2xl text-[clamp(1.1rem,1.8vw,1.35rem)]">
-          Learn alongside other students, or help bring a workshop to your school or college.
-          All our workshops are free.
+          You don’t need coding experience to join. Come learn alongside other students.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <Magnetic><a href={LINKS.workshops} className="home-btn home-btn-fill">Find a workshop</a></Magnetic>

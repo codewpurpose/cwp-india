@@ -31,7 +31,7 @@ export default async function WorkshopsPage() {
         title={content?.workshopsTitle ?? "Coding workshops in India"}
         description={
           content?.workshopsDescription ??
-          "Find free online and in-person coding workshops from CodeWithPurpose India."
+          "All workshops are free. Sessions may be online or in person."
         }
       >
         <a href={inquiryHref("host")} className="home-btn home-btn-outline">
@@ -55,8 +55,8 @@ export default async function WorkshopsPage() {
           <div className="home-rule home-rule-b mt-8 flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
             <p className="home-lede max-w-xl text-[1.15rem]">
               {schedule === null
-                ? "The event calendar is currently unavailable. Contact us to ask about upcoming workshops."
-                : "There are no upcoming events listed. You can still take a free course or ask about hosting a workshop."}
+                ? "The event calendar is currently unavailable."
+                : "No upcoming workshops are on the calendar yet."}
             </p>
             <div className="flex flex-wrap gap-2">
               <a href={LINKS.contact} className="home-btn home-btn-fill">

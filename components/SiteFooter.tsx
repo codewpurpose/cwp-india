@@ -35,11 +35,11 @@ export function SiteFooter() {
             <CwpLogo className="cwp-logo-lg !text-[var(--home-leaf)]" />
           </Link>
           <p className="home-heading mt-6 text-[clamp(1.85rem,3vw,2.5rem)]">
-            Free coding education, <em>led by students.</em>
+            New <em>here?</em>
           </p>
           <p className="mt-4 max-w-sm text-[0.95rem] text-[var(--home-ink-soft)]">
-            A student-run nonprofit making tech education free and accessible for
-            every student in India.
+            Courses are on the global site. For local workshops or chapters,
+            start with the India links.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
