@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { CwpLogo } from "@/components/icons";
 import { LINKS } from "@/lib/links";
+import { MobileMenu } from "@/components/MobileMenu";
 
 const NAV_LINKS = [
   { href: LINKS.chapters, label: "Chapters" },
@@ -12,10 +13,16 @@ const NAV_LINKS = [
   { href: LINKS.about, label: "About" },
 ];
 
-function MenuIcon({ open }: { open: boolean }) {
+const MENU_LINKS = [
+  { href: LINKS.index, label: "Home" },
+  ...NAV_LINKS,
+  { href: LINKS.join, label: "Volunteer" },
+];
+
+function MenuIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-      {open ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M3 6h10M3 10h10" />}
+      <path d="M3 6h10M3 10h10" />
     </svg>
   );
 }
@@ -28,20 +35,18 @@ function MenuIcon({ open }: { open: boolean }) {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  const close = useCallback(() => setMenuOpen(false), []);
 
+  // Hand focus back to the Menu button once the menu has closed and the page is live again.
   useEffect(() => {
-    if (!menuOpen) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        triggerRef.current?.focus();
-      }
+    if (menuOpen) {
+      wasOpen.current = true;
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      triggerRef.current?.focus({ preventScroll: true });
     }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
-
-  const close = () => setMenuOpen(false);
 
   return (
     <>
@@ -77,14 +82,14 @@ export function SiteHeader() {
             <button
               ref={triggerRef}
               type="button"
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
-              aria-controls="home-mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-haspopup="dialog"
+              aria-label="Open menu"
               className="inline-flex cursor-pointer items-center gap-3 lg:hidden"
             >
               <span className="home-round">
-                <MenuIcon open={menuOpen} />
+                <MenuIcon />
               </span>
             </button>
           </div>
@@ -92,25 +97,7 @@ export function SiteHeader() {
       </header>
 
       {/* Outside the header: its backdrop blur would otherwise trap this fixed overlay inside it. */}
-      {menuOpen && (
-        <nav
-          id="home-mobile-menu"
-          aria-label="Primary"
-          className="fixed inset-0 z-30 overflow-y-auto bg-[var(--home-page)] pt-16 lg:hidden"
-        >
-          <ul className="home-wrap flex min-h-full flex-col items-center justify-center gap-1 py-10 text-center">
-            {[{ href: LINKS.index, label: "Home" }, ...NAV_LINKS, { href: LINKS.join, label: "Volunteer" }].map(
-              (link, index) => (
-                <li key={link.label}>
-                  <a href={link.href} onClick={close} className="home-title home-menu-link">
-                    {index % 2 === 1 ? <em>{link.label}</em> : link.label}
-                  </a>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
-      )}
+      {menuOpen && <MobileMenu links={MENU_LINKS} onClose={close} />}
     </>
   );
 }
