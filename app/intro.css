@@ -26,7 +26,7 @@ html[data-intro="loading"] { overflow: hidden; }
 .cwp-loader-front {
   position: absolute;
   inset: 0;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .cwp-loader-back { background: var(--home-forest); }
 .cwp-loader-front {
@@ -56,7 +56,7 @@ html[data-intro="loading"] { overflow: hidden; }
   background: radial-gradient(ellipse 60% 45% at 50% 100%, rgb(255 210 140 / 0.45), rgb(252 244 232 / 0.1) 45%, transparent 75%);
   opacity: 0;
   transform: translateY(35%);
-  transition: opacity 2.4s ease-out, transform 3.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 1.4s ease-out, transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   pointer-events: none;
 }
 .cwp-loader.is-torn .cwp-loader-sun { opacity: 1; transform: none; }
@@ -65,7 +65,7 @@ html[data-intro="loading"] { overflow: hidden; }
 .cwp-loader.is-exiting .cwp-loader-front { transform: translateY(-100%); }
 .cwp-loader.is-exiting .cwp-loader-back {
   transform: translateY(-100%);
-  transition-delay: 0.14s;
+  transition-delay: 0.1s;
 }
 
 /* Line above the ticket, and the status line along the bottom. */
@@ -121,7 +121,7 @@ html[data-intro="loading"] { overflow: hidden; }
   width: min(92vw, 46rem);
   filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.4));
   transform-style: preserve-3d;
-  animation: cwp-ticket-in 1.1s var(--home-ease-out) 0.25s both;
+  animation: cwp-ticket-in 0.8s var(--home-ease-out) 0.1s both;
 }
 @keyframes cwp-ticket-in {
   from { opacity: 0; transform: translateY(3rem) rotateX(18deg) scale(0.94); }
@@ -312,13 +312,13 @@ html[data-intro="loading"] { overflow: hidden; }
 /* Torn: the stub rips away from wherever it was let go and falls, then the
  * pass rushes past the camera. */
 .cwp-loader.is-torn .cwp-ticket-stub {
-  animation: cwp-rip 1s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  animation: cwp-rip 0.7s cubic-bezier(0.5, 0, 0.75, 0) forwards;
 }
 @keyframes cwp-rip {
   to { transform: translate(40%, 110vh) rotate(34deg); }
 }
 .cwp-loader.is-torn .cwp-ticket {
-  animation: cwp-through 0.9s cubic-bezier(0.6, 0, 0.8, 0.4) 0.3s forwards;
+  animation: cwp-through 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) 0.15s forwards;
 }
 @keyframes cwp-through {
   from { opacity: 1; transform: none; }

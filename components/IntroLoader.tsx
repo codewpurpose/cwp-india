@@ -5,17 +5,17 @@ import type { LoaderScene } from "@/components/loader-scene";
 import { attachTicketGestures } from "@/components/intro-ticket";
 
 /** The ticket stays "printing" at least this long, so the tear button never flashes. */
-const MIN_MS = 1200;
+const MIN_MS = 700;
 /** Stop waiting for every image after this and let the visitor board anyway. */
-const MAX_MS = 3600;
+const MAX_MS = 2500;
 /** How long the stub takes to rip away before the flight starts; matches cwp-rip in intro.css. */
-const TEAR_MS = 700;
+const TEAR_MS = 400;
 /** A short tap to confirm that the stub tore, when the device supports it. */
 const TEAR_HAPTIC_MS = 28;
 /** Pause on landing before the curtain lifts. */
-const LAND_MS = 450;
+const LAND_MS = 150;
 /** How long the curtain takes to lift; matches .cwp-loader exit timings in intro.css. */
-const EXIT_MS = 1000;
+const EXIT_MS = 750;
 
 /**
  * The first-visit intro: a boarding pass to India on night green. While the

@@ -30,9 +30,9 @@ import { buildClouds, buildJet, type Cloud } from "@/components/loader-models";
  * demand so the ticket shows before three.js arrives.
  */
 
-const FLY_MS = 3800;
-const RIPPLE_MS = 900;
-const LIGHTS_MS = 1500;
+const FLY_MS = 2200;
+const RIPPLE_MS = 500;
+const LIGHTS_MS = 900;
 const POINT_SIZE = 2.6;
 const TRAIL_POINTS = 160;
 /** Share of the map's inner points that light up on landing. */
@@ -324,7 +324,7 @@ export function startLoaderScene(canvas: HTMLCanvasElement): LoaderScene | null 
 
     uniforms.uRipple.value = rippleStart < 0 ? -1 : Math.min(1, (now - rippleStart) / RIPPLE_MS);
     uniforms.uLights.value = lightsStart < 0 ? 0 : clamp01((now - lightsStart) / LIGHTS_MS);
-    const exit = exitStart < 0 ? 0 : Math.min(1, (now - exitStart) / 900);
+    const exit = exitStart < 0 ? 0 : Math.min(1, (now - exitStart) / 650);
     uniforms.uExit.value = exit;
     const fadeOut = (1 - smooth(0.78, 1, t)) * (1 - exit);
     shadeClouds(sky.clouds, fadeOut, flying ? 0 : 0.0015 * Math.sin(time * 0.2));
