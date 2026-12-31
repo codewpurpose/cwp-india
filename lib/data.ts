@@ -67,17 +67,6 @@ export const ABOUT_TIMELINE = [
   },
 ];
 
-export const LEADERSHIP = [
-  {
-    name: "Manit Mishra",
-    role: "Director, CWP India",
-    photo: "/manit.jpg",
-    linkedin: "https://www.linkedin.com/in/manit-mishra-39363a309/",
-    instagram: "https://www.instagram.com/manit.polyy/",
-    bio: "Manit leads CWP's initiatives across India — building technical programs, opening chapters, and creating room for students to learn by making real things. He's into systems, software, and the idea that students shouldn't have to wait for permission to start creating.",
-  },
-];
-
 export const FOOTER_LEARN = [
   { label: "All Courses", href: "courses" as const },
   { label: "Python for Beginners", href: "python" as const },
