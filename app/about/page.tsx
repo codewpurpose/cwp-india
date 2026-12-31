@@ -7,7 +7,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { getFaqs } from "@/lib/sanity/queries";
 import { LINKS } from "@/lib/links";
-import { ABOUT_TIMELINE, LEADERSHIP } from "@/lib/data";
+import { ABOUT_TIMELINE } from "@/lib/data";
 import { ABOUT_TILES } from "@/lib/hero-tiles";
 import { STILLS } from "@/lib/photos";
 import { StillsStrip } from "@/components/StillsStrip";
@@ -63,45 +63,10 @@ export default async function AboutPage() {
       {/* Team — first thing after the hero, mirroring the global about page. */}
       <PageSection id="team" className="pt-4 md:pt-6">
         <Reveal>
-          <SectionTitle label="01 / Team" className="mb-10 max-w-2xl md:mb-12">
-            The CWP India <em>team</em>
+          <SectionTitle label="01 / Founders" className="mb-10 max-w-2xl md:mb-12">
+            Our <em>founders</em>
           </SectionTitle>
         </Reveal>
-        {LEADERSHIP.map((person) => (
-          <Reveal key={person.name} delay={80}>
-            <div className="home-rule flex flex-col gap-8 py-10 sm:flex-row sm:items-center md:gap-12">
-              <div className="relative w-full max-w-[240px] shrink-0 self-center sm:self-start">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-2 rotate-[2deg] rounded-md bg-[var(--home-leaf)]"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={person.photo}
-                  alt={`${person.name}, ${person.role}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="relative aspect-square w-full rounded-md object-cover"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="home-label">{person.role}</p>
-                <h3 className="home-heading mt-2 text-[clamp(1.8rem,3vw,2.4rem)]">{person.name}</h3>
-                <p className="mt-4 max-w-2xl leading-relaxed text-[var(--home-ink-soft)]">
-                  {person.bio}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <a href={person.linkedin} target="_blank" rel="noreferrer" className="home-btn home-btn-outline">
-                    LinkedIn
-                  </a>
-                  <a href={person.instagram} target="_blank" rel="noreferrer" className="home-btn home-btn-outline">
-                    Instagram
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        ))}
         <div className="home-rule home-rule-b flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8">
           <div className="max-w-2xl">
             <h3 className="home-heading text-2xl">CodeWithPurpose co-founders</h3>
